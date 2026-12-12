@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Environment and secrets (לא להכניס סודות ל-image)
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies (יותקנו מחדש בתוך ה-container)
+node_modules
+__pycache__/
+*.pyc
+.venv
+venv
+vendor
+
+# Build output and caches
+dist
+build
+coverage
+.cache
+*.log
+.pytest_cache
+.mypy_cache
+
+# IDE and OS files
+.vscode
+.idea
+*.swp
+.DS_Store
+Thumbs.db
+
+# Terraform and infra state (אם יש)
+*.tfstate
+*.tfstate.backup
+.terraform
