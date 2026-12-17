@@ -81,12 +81,12 @@ git push -u origin feature/stage-3-docker-compose
 
 | שלב | מצב | מה חסר |
 | --- | --- | --- |
-| 1. יסודות | כמעט גמור | להשלים את ההחלטה ב-`01-git-workflow.md`, לעדכן AGENTS.md ו-README למבנה החדש, למלא `ai-log.md` |
-| 2. אפליקציה | רוב העבודה קיימת | סקריפט `start`, בדיקות אמיתיות, README עם הוראות הרצה |
-| 3. דוקר | Dockerfile קיים | `docker-compose.yml` עם מונגו, הרצה ובדיקה בפועל |
+| 1. יסודות | הושלם | למלא `ai-log.md`, להגן על `main` בגיטהאב |
+| 2. אפליקציה | הבקאנד עובד ונבדק מול מונגו | לבדוק את הפרונט דרך nginx מקצה לקצה |
+| 3. דוקר | Dockerfile לבקאנד ולפרונט | `docker-compose.yml`, בניית האימג'ים ובדיקה בפועל |
 | 4–8 | עוד לא התחיל | הכול |
 
-**הצעד הבא המומלץ:** לסגור שלב 1, ואז שלב 2 ו-3.
+**הצעד הבא המומלץ:** שלב 3, דוקר קומפוז. הוא גם יאפשר לבדוק את הפרונט מקצה לקצה.
 
 ---
 
@@ -118,18 +118,15 @@ git push -u origin feature/stage-3-docker-compose
 
 **מטרה:** מוצר קטן שעובד, עם קשר למסד נתונים, כך שיש מה לארוז ולפרוס.
 
-**מה קיים:** אקספרס עם `/`, `/health`, `/items`, חיבור מונגוס ב-`db.js`.
+**מה קיים:**
+- `app/backend`: אקספרס עם `/`, `/health`, `GET` ו-`POST /items`, חיבור מונגוס ב-`db.js`, כיבוי מסודר ב-`SIGTERM`, 4 בדיקות (`node --test`).
+- `app/frontend`: דף HTML/JS, ו-nginx שמעביר `/api` לבקאנד (ההחלטה: `docs/decisions/02-backend-frontend-split.md`).
 
-**מה להשלים**
-- ב-`package.json`: סקריפט `"start": "node app.js"`, ותיאור באנגלית.
-- בדיקה אחת או שתיים אמיתיות (למשל `node --test` או `jest` + `supertest`) ל-`/` ול-`/health`. בלי בדיקות, שלב ה-CI חסר משמעות.
-- `POST /items` כדי שיהיה מה לשמור ולקרוא.
-- טיפול ב-`SIGTERM` לכיבוי מסודר (חשוב לקוברנטיס).
-- Readme עם הוראות הרצה.
+**מה להשלים:** בדיקה של הפרונט מקצה לקצה דרך nginx (הכי נוח בשלב 3 עם קומפוז).
 
 **איך מריצים ובודקים**
 ```bash
-cd app
+cd app/backend
 cp .env.example .env
 npm install
 npm start
@@ -153,14 +150,17 @@ curl localhost:3000/health    # 200 עם מסד, 503 בלי
 
 **מטרה:** אותה אפליקציה רצה אותו דבר בכל מקום.
 
-**מה קיים:** `Dockerfile`, `.dockerignore`.
+**מה קיים:** `Dockerfile` ו-`.dockerignore` ב-`app/backend` וב-`app/frontend`.
 
-**מה להשלים:** `app/docker-compose.yml` (או בתיקייה הראשית, ולהחליט ולתעד איפה) עם שני שירותים:
+**מה להשלים:** `app/docker-compose.yml` (או בתיקייה הראשית, ולהחליט ולתעד איפה) עם שלושה שירותים. השירות של הבקאנד חייב להיקרא `backend`, כי זה השם ש-`nginx.conf` מחפש:
 ```yaml
 services:
-  app:
-    build: .
-    ports: ["3000:3000"]
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+  backend:
+    build: ./backend
     environment:
       PORT: 3000
       MONGO_URI: mongodb://mongo:27017/final-dev
@@ -175,7 +175,7 @@ volumes:
 **איך בודקים**
 ```bash
 docker compose up --build
-curl localhost:3000/health     # {"status":"ok","db":"connected"}
+curl localhost:8080/api/health # {"status":"ok","db":"connected"}, דרך nginx
 docker compose down            # הנתונים נשארים בגלל ה-volume
 ```
 
@@ -202,7 +202,7 @@ docker compose down            # הנתונים נשארים בגלל ה-volume
 1. `Checkout`
 2. `Install` (`npm ci`)
 3. `Test` (`npm test`)
-4. `Build image` (`docker build -t <user>/final-dev:<גרסה> app/`)
+4. `Build image`: אימג' לכל חלק (`docker build -t <user>/final-dev-backend:<גרסה> app/backend` ובאותו אופן `app/frontend`)
 5. `Scan` (סריקת אבטחה, ראה שלב 8)
 6. `Push` ל-Docker Hub (עם Credentials של ג'נקינס, **לא** בקוד)
 
