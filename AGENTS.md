@@ -13,29 +13,39 @@ final-dev/
 ├── ansible/
 │   └── Readme.md
 ├── app/
+│   ├── backend/
+│   ├── frontend/
 │   └── Readme.md
 ├── ci/
 │   └── Readme.md
 ├── docs/
 │   ├── decisions/
-│   │   └── 01-git-workflow.md
+│   │   ├── 01-git-workflow.md
+│   │   └── 02-backend-frontend-split.md
 │   ├── ai-log.md
+│   ├── project-guide.md
 │   └── architecture.md
-├── github/
-│   └── pull-request_template.md
+├── .github/
+│   └── pull_request_template.md
 ├── k8s/
 │   └── Readme.md
 ├── monitoring/
 │   └── Readme.md
 ├── terraform/
 │   └── Readme.md
-└── AGENTS.md
+├── .gitignore
+├── AGENTS.md
+├── CLAUDE.md
+└── README.md
 ```
 
 ### Folder Responsibilities
 
 **`app/` – Application**
 Contains the application source code, business logic, dependencies, and application-specific configuration. Application development and application-level tests belong here.
+
+- `backend/`: Express API with MongoDB (Mongoose), its tests and Dockerfile.
+- `frontend/`: Static HTML/JS served by nginx, which proxies `/api/*` to the backend.
 
 **`ci/` – Continuous Integration and Delivery**
 Contains CI/CD pipeline definitions and automation responsible for building, testing, validating, and preparing application or infrastructure deployments.
@@ -56,10 +66,11 @@ Contains monitoring, logging, alerting, and observability configurations. Change
 Contains architecture documentation, development records, and technical decisions.
 
 - `architecture.md`: Source of truth for the overall system architecture.
+- `project-guide.md`: Personal study guide and strategy for completing and presenting the project.
 - `decisions/`: Architecture and workflow decision records.
 - `ai-log.md`: Log of meaningful AI-assisted development activities and decisions.
 
-**`github/` – GitHub Collaboration**
+**`.github/` – GitHub Collaboration**
 Contains GitHub repository collaboration templates and related configuration.
 
 - `pull_request_template.md`: Standard structure for pull request descriptions.
@@ -139,7 +150,7 @@ Follow the workflow defined in `docs/decisions/01-git-workflow.md`.
 - Use the appropriate feature or fix branch.
 - Keep commits focused and descriptive.
 - Avoid committing secrets, generated files, or unrelated changes.
-- Use `github/pull_request_template.md` when preparing pull requests.
+- Use `.github/pull_request_template.md` when preparing pull requests.
 - Do not force-push, rewrite shared history, or merge without authorization.
 - Ensure changes are reviewed and validated before proposing integration.
 

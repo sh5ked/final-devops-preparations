@@ -33,6 +33,20 @@ app.get('/items', async (req, res) => {
   }
 });
 
+app.post('/items', async (req, res) => {
+  const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+  if (!name) {
+    return res.status(400).json({ error: 'name is required' });
+  }
+  try {
+    const item = await Item.create({ name });
+    res.status(201).json(item);
+  } catch (err) {
+    console.error('Failed to create item:', err.message);
+    res.status(500).json({ error: 'Failed to create item' });
+  }
+});
+
 async function start() {
   try {
     await connectDB(process.env.MONGO_URI);
@@ -40,7 +54,16 @@ async function start() {
     console.error('Database connection failed:', err.message);
     process.exit(1);
   }
-  app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+  const server = app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+
+  // Graceful shutdown: Kubernetes sends SIGTERM before killing the pod
+  process.on('SIGTERM', () => {
+    console.log('SIGTERM received, shutting down');
+    server.close(async () => {
+      await mongoose.connection.close();
+      process.exit(0);
+    });
+  });
 }
 
 if (require.main === module) {

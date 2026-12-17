@@ -22,6 +22,9 @@ __pycache__/
 venv
 vendor
 
+# Tests are not needed at runtime
+*.test.js
+
 # Build output and caches
 dist
 build

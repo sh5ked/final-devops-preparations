@@ -10,9 +10,13 @@ node_modules/
 
 *.tfstate.*
 
+*.tfvars
+
 *.tfvars.*
 
 *.log
 
 .vscode
-.env.example
+
+# Keep the env template tracked (it holds no secrets)
+!.env.example

@@ -1,10 +1,11 @@
 {
   "name": "app",
   "version": "1.0.0",
-  "description": "- אפליקציית נוד עם אקספרס",
+  "description": "Express and MongoDB sample app for the DevOps final project",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
