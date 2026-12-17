@@ -20,16 +20,20 @@ final-dev/
 │   ├── decisions/
 │   │   └── 01-git-workflow.md
 │   ├── ai-log.md
+│   ├── project-guide.md
 │   └── architecture.md
-├── github/
-│   └── pull-request_template.md
+├── .github/
+│   └── pull_request_template.md
 ├── k8s/
 │   └── Readme.md
 ├── monitoring/
 │   └── Readme.md
 ├── terraform/
 │   └── Readme.md
-└── AGENTS.md
+├── .gitignore
+├── AGENTS.md
+├── CLAUDE.md
+└── README.md
 ```
 
 ### Folder Responsibilities
@@ -56,10 +60,11 @@ Contains monitoring, logging, alerting, and observability configurations. Change
 Contains architecture documentation, development records, and technical decisions.
 
 - `architecture.md`: Source of truth for the overall system architecture.
+- `project-guide.md`: Personal study guide and strategy for completing and presenting the project.
 - `decisions/`: Architecture and workflow decision records.
 - `ai-log.md`: Log of meaningful AI-assisted development activities and decisions.
 
-**`github/` – GitHub Collaboration**
+**`.github/` – GitHub Collaboration**
 Contains GitHub repository collaboration templates and related configuration.
 
 - `pull_request_template.md`: Standard structure for pull request descriptions.
@@ -139,7 +144,7 @@ Follow the workflow defined in `docs/decisions/01-git-workflow.md`.
 - Use the appropriate feature or fix branch.
 - Keep commits focused and descriptive.
 - Avoid committing secrets, generated files, or unrelated changes.
-- Use `github/pull_request_template.md` when preparing pull requests.
+- Use `.github/pull_request_template.md` when preparing pull requests.
 - Do not force-push, rewrite shared history, or merge without authorization.
 - Ensure changes are reviewed and validated before proposing integration.
 
