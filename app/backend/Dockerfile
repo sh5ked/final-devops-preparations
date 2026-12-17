@@ -3,6 +3,9 @@ FROM node:22-alpine
 # Working directory inside the container
 WORKDIR /app
 
+# Production mode: Express hides error details (stack traces) from clients
+ENV NODE_ENV=production
+
 # Copy only the package files first so the install layer is cached
 COPY package*.json ./
 
