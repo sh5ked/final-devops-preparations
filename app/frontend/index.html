@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פריטים</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; padding: .4rem; }
+    #status { color: #666; font-size: .9rem; }
+    #error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>פריטים</h1>
+  <p id="status">בודק חיבור לשרת...</p>
+  <form id="form">
+    <input id="name" placeholder="שם הפריט" required>
+    <button type="submit">הוספה</button>
+  </form>
+  <p id="error"></p>
+  <ul id="list"></ul>
+  <script src="app.js"></script>
+</body>
+</html>
